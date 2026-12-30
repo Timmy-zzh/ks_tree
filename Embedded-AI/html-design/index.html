@@ -118,7 +118,7 @@ $('#camBtn').onclick=()=>{auto=!auto;$('#camBtn').textContent=auto?'AUTO':'FREE'
 document.querySelectorAll('.place').forEach(b=>b.onclick=()=>{document.querySelectorAll('.place').forEach(x=>x.classList.remove('active'));b.classList.add('active');startStyle=+b.dataset.place});
 $('#start').onclick=async()=>{started=true;last=performance.now()/1000;$('#intro').classList.add('gone');nextVerse();audio.start().then(()=>$('#soundBtn').setAttribute('aria-pressed','true')).catch(()=>$('#soundBtn').setAttribute('aria-pressed','false'));try{await document.documentElement.requestFullscreen?.()}catch(e){}try{await screen.orientation?.lock?.('landscape')}catch(e){}try{window.wakeLockHandle=await navigator.wakeLock?.request?.('screen')}catch(e){}};
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&started)try{window.wakeLockHandle=await navigator.wakeLock?.request?.('screen')}catch(e){}});
-let preview=new URLSearchParams(location.search);if(preview.has('preview')){startStyle=clamp(+(preview.get('style')||0),0,4);started=true;last=performance.now()/1000;$('#intro').classList.add('gone');nextVerse()}
+let preview=new URLSearchParams(location.search);if(preview.has('preview')){startStyle=clamp(+(preview.get('style')||0),0,4);$('#intro').classList.add('gone');requestAnimationFrame(()=>{started=true;last=performance.now()/1000;nextVerse()})}
 })();
 </script>
 </body>
